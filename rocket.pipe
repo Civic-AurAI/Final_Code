@@ -1,0 +1,159 @@
+{
+  "viewport": {
+    "x": 338.881506037843,
+    "y": 156.61117772427073,
+    "zoom": 0.7144118772236446
+  },
+  "name": "",
+  "description": "",
+  "components": [
+    {
+      "id": "embedding_transformer_2",
+      "provider": "embedding_transformer",
+      "config": {
+        "profile": "miniAll",
+        "parameters": {
+          "google": {}
+        }
+      },
+      "ui": {
+        "position": {
+          "x": 480,
+          "y": 80
+        },
+        "measured": {
+          "width": 160,
+          "height": 82
+        },
+        "data": {
+          "provider": "embedding_transformer",
+          "class": "embedding",
+          "type": "default"
+        },
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "documents",
+          "from": "preprocessor_langchain_1"
+        }
+      ]
+    },
+    {
+      "id": "parse_1",
+      "provider": "parse",
+      "config": {},
+      "ui": {
+        "position": {
+          "x": 60,
+          "y": 60
+        },
+        "measured": {
+          "width": 160,
+          "height": 134
+        },
+        "data": {
+          "provider": "parse",
+          "class": "data",
+          "type": "default"
+        },
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "tags",
+          "from": "webhook_3"
+        }
+      ]
+    },
+    {
+      "id": "preprocessor_langchain_1",
+      "provider": "preprocessor_langchain",
+      "config": {
+        "profile": "default",
+        "default": {
+          "mode": "strlen",
+          "splitter": "RecursiveCharacterTextSplitter"
+        }
+      },
+      "ui": {
+        "position": {
+          "x": 260,
+          "y": 80
+        },
+        "measured": {
+          "width": 160,
+          "height": 82
+        },
+        "data": {
+          "provider": "preprocessor_langchain",
+          "class": "preprocessor",
+          "type": "default"
+        },
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "text",
+          "from": "parse_1"
+        }
+      ]
+    },
+    {
+      "id": "response_documents_1",
+      "provider": "response_documents",
+      "config": {
+        "laneName": "documents"
+      },
+      "ui": {
+        "position": {
+          "x": 680,
+          "y": 80
+        },
+        "measured": {
+          "width": 160,
+          "height": 64
+        },
+        "data": {
+          "provider": "response_documents",
+          "class": "infrastructure",
+          "type": "default"
+        },
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "documents",
+          "from": "embedding_transformer_2"
+        }
+      ]
+    },
+    {
+      "id": "webhook_3",
+      "provider": "webhook",
+      "config": {
+        "hideForm": true,
+        "mode": "Source",
+        "parameters": {},
+        "type": "webhook"
+      },
+      "ui": {
+        "position": {
+          "x": -200,
+          "y": 40
+        },
+        "measured": {
+          "width": 160,
+          "height": 134
+        },
+        "data": {
+          "provider": "webhook",
+          "class": "source",
+          "type": "default"
+        },
+        "formDataValid": true
+      }
+    }
+  ],
+  "project_id": "d456d255-eaa2-48fe-9423-779daca8a7b0"
+}
